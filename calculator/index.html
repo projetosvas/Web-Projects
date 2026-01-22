@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="img/icon.png" type="image/png">
+</head>
+
+<body>
+    <div id="calculator">
+        <div id="content-calculator">
+            <input type="text" name="window-calculator" id="window-calculator" placeholder="0" disabled="disabled"> 
+            
+            <div id="keyboard-calculator">
+                <div class="row">
+                    <button onclick="calculator('userOperation', '(')" class="button-calculator" type="button">(</button>
+                    <button onclick="calculator('userOperation', ')')" class="button-calculator" type="button">)</button>
+                    <button onclick="calculator('userOperation', '^')" class="button-calculator" type="button">^</button>
+                    <button onclick="calculator('userOperation', '/')" class="button-calculator" type="button">/</button>
+
+                    <button onclick="calculator('userInput', 7)" class="button-calculator" type="button">7</button>
+                    <button onclick="calculator('userInput', 8)" class="button-calculator" type="button">8</button>
+                    <button onclick="calculator('userInput', 9)" class="button-calculator" type="button">9</button>
+                    <button onclick="calculator('userOperation', '*')" class="button-calculator" type="button">x</button>
+
+                    <button onclick="calculator('userInput', 4)" class="button-calculator" type="button">4</button>
+                    <button onclick="calculator('userInput', 5)" class="button-calculator" type="button">5</button>
+                    <button onclick="calculator('userInput', 6)" class="button-calculator" type="button">6</button>
+                    <button onclick="calculator('userOperation', '-')" class="button-calculator" type="button">-</button>
+
+                    <button onclick="calculator('userInput', 1)" class="button-calculator" type="button">1</button>
+                    <button onclick="calculator('userInput', 2)" class="button-calculator" type="button">2</button>
+                    <button onclick="calculator('userInput', 3)" class="button-calculator" type="button">3</button>
+                    <button onclick="calculator('userOperation', '+')" class="button-calculator" type="button">+</button>
+
+                    <button onclick="calculator('userOperation', 'C')" class="button-calculator" type="button">C</button>
+                    <button onclick="calculator('userInput', 0)" class="button-calculator" type="button">0</button>
+                    <button onclick="calculator('userOperation', '.')" class="button-calculator" type="button">.</button>
+                    <button onclick="calculator('userOperation', '=')" class="button-calculator" type="button">=</button>
+
+                </div>
+            </div>
+
+            <p>Created by: Vinicius A. Santos</p>
+
+    </div>
+
+    <script>
+        function calculator(action, userValue){
+            if (action === 'userOperation'){
+
+                if (userValue === 'C'){
+                    document.getElementById('window-calculator').value = ''
+                }
+
+                if (userValue === '(' || userValue === ')' || userValue === '^' || userValue === '/' || userValue === '*' || userValue === '-' || userValue === '+' || userValue === '.'){
+                    document.getElementById('window-calculator').value += userValue
+
+                }
+
+                if (userValue === '=') {
+                    
+                    var result = eval(document.getElementById('window-calculator').value)
+
+
+
+                    document.getElementById('window-calculator').value = result
+                }
+
+            } else if (action === 'userInput') {
+                document.getElementById('window-calculator').value += userValue
+
+            }
+        }
+    </script>
+
+</body>
+</html>
